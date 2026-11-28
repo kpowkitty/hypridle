@@ -26,6 +26,8 @@ class CHypridle {
         int64_t                     conditionRetry    = 0;
         bool                        conditionPending  = false;
         int64_t                     conditionRetryAt  = 0;
+        uint64_t                    timeout           = 0;
+        bool                        whileLocked       = false; // notification only exists while the session is locked
     };
 
     struct SDbusInhibitCookie {
@@ -58,6 +60,8 @@ class CHypridle {
   private:
     void    setupDBUS();
     void    enterEventLoop();
+    void    createNotification(SIdleListener& listener);
+    void    destroyNotification(SIdleListener& listener);
 
     bool    m_bTerminate    = false;
     bool    isIdled         = false;
